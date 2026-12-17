@@ -4,9 +4,37 @@ Skill para o Claude Code que gera, analisa e reescreve o **RIMA** (Relatório de
 Ambiental) a partir do **EIA** (Estudo de Impacto Ambiental) em PDF. Cada afirmação do RIMA
 gerado leva a página do EIA de onde veio.
 
-**Versão 4.3**, a versão descrita e testada no trabalho de conclusão de curso de Leonardo
-Korndorfer Silva, em Engenharia Ambiental na UFRGS. A RIMAia é um projeto independente: não é
-feita nem endossada pela Anthropic.
+A RIMAia nasceu do trabalho de conclusão de curso de Leonardo Korndorfer Silva, em Engenharia
+Ambiental na UFRGS. É um projeto independente: não é feita nem endossada pela Anthropic.
+
+## Instalação
+
+No Claude Code, rode:
+
+```
+/plugin install rimaia --marketplace LEOKSILVA/rimaia
+```
+
+Em versões do Claude Code anteriores à 2.1.275, use os dois comandos:
+
+```
+/plugin marketplace add LEOKSILVA/rimaia
+/plugin install rimaia@rimaia
+```
+
+Depois, abra o Claude Code na pasta onde quer trabalhar e peça, por exemplo: "Gere o RIMA a partir
+do EIA que está em `insumos/meu-caso/`." A skill aparece como `rimaia:rima`. Na primeira vez, ela
+confere se o computador tem o que precisa (veja "O que é preciso", abaixo).
+
+## Versões
+
+- **4.4 (esta):** a mesma skill da 4.3, empacotada para instalar pelo marketplace. O que ela faz
+  e o RIMA que ela gera não mudam.
+- **4.3:** a versão descrita e testada no trabalho de conclusão de curso, guardada na etiqueta
+  [`v4.3`](https://github.com/LEOKSILVA/rimaia/tree/v4.3). Ela não instala pelo marketplace: para
+  usá-la, baixe a pasta dessa etiqueta e abra o Claude Code nela.
+
+As duas têm a impressão digital registrada em `.claude/skills/rima/VERSOES.md`.
 
 > **O RIMA gerado é um rascunho.** Ele só vale como documento depois de revisado e aprovado
 > por profissional habilitado, com ART. O engenheiro responsável pode mudar qualquer conteúdo, e
@@ -95,22 +123,19 @@ os resultados da monografia: outra versão pode mudar o resultado, como a quebra
 
 A skill foi usada e testada no **Windows 11**.
 
-## Como instalar
-
-1. Baixe ou clone este repositório, na versão `v4.3`.
-2. Abra o Claude Code na pasta do repositório. A skill fica em `.claude/`, onde o Claude Code
-   a encontra sozinho.
+## O que a skill confere sozinha
 
 Ao ser acionada, a skill confere a máquina contra o ambiente fixado. Se faltar algo ou houver uma
 versão diferente, ela mostra a lista, com a versão exigida de cada item, e **pergunta antes de
 instalar**. Nada é instalado sem o seu "sim".
 
 Ela também confere a própria versão: se algum arquivo da skill tiver sido alterado, os documentos
-que ela gerar saem marcados como "alterada depois da 4.3", nunca com o número da versão.
+que ela gerar saem marcados como "alterada depois da 4.4", nunca com o número da versão.
 
 ## Como usar
 
-Cada caso tem a sua pasta, em `projetos/<caso>/`. Tudo o que a skill grava sobre ele fica lá.
+Cada caso tem a sua pasta, em `projetos/<caso>/`, dentro da pasta onde o Claude Code foi aberto.
+Tudo o que a skill grava sobre ele fica lá.
 
 Exemplos de pedido:
 
@@ -142,6 +167,7 @@ medido.
 ## Estrutura
 
 ```
+.claude-plugin/           plugin.json e marketplace.json: o que faz a instalação pelo marketplace
 .claude/
 ├── skills/rima/
 │   ├── SKILL.md          como a skill escolhe o modo e confere o ambiente

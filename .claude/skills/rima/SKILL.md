@@ -5,12 +5,13 @@ description: Gera, analisa ou reescreve um RIMA (Relatório de Impacto Ambiental
 
 # Skill RIMA — EIA → RIMA (gerar, analisar, reescrever)
 
-**Versão da skill: 4.3** — as duas ondas da 4.0 (conteúdo e forma) estão implementadas: as três
+**Versão da skill: 4.4** — as duas ondas da 4.0 (conteúdo e forma) estão implementadas: as três
 etapas do GERAR, o ANALISAR e o REESCREVER; a 4.1 acrescenta a trava de versão; a 4.2, o tempo de
 cada fase, a recusa do Word com alterações pendentes no ANALISAR, as lentes que julgam só o RIMA e
 o texto gravado em LF; a 4.3, os rótulos de irreversibilidade sem hífen e as conferências de
 pendências (contra o que a cartilha imprime, bloco a bloco) e de colchetes (rótulo dividido no
-espaço, também na virada de página) da etapa 2. A versão sobe **uma vez por leva** de mudanças, no
+espaço, também na virada de página) da etapa 2; a 4.4, o empacotamento como plugin do Claude Code
+(RIMAia), sem mudança no que a skill faz. A versão sobe **uma vez por leva** de mudanças, no
 commit que fecha a leva (decisão 13.4). O registro é o `VERSOES.md`, uma linha por versão, com a
 **impressão digital da skill**: o SHA-256 do conteúdo dos arquivos da skill e dos agentes. Todo
 arquivo que a skill grava leva a versão e a impressão digital: a identificação do `.docx` e do HTML
@@ -31,6 +32,33 @@ vira `[PENDÊNCIA: descrição]`, nunca é preenchida por conhecimento geral.
 pode mudar tudo no conteúdo; a responsabilidade é dele. A regra de re-auditoria de alteração
 de conteúdo vale para o que a IA altera (Fases 3.5 e 3.7, modo REESCREVER), nunca para as
 edições do engenheiro; a etapa que recebe o trabalho dele não audita nem julga conteúdo.
+
+## Onde estão os arquivos da skill — leia antes de qualquer comando
+
+A skill pode estar instalada como plugin (RIMAia) ou dentro da pasta em que o Claude Code foi
+aberto. Nos dois casos, a pasta que contém o `.claude/` da skill é:
+
+```
+${CLAUDE_SKILL_DIR}/../../..
+```
+
+Chame essa pasta de **RAIZ DA SKILL**. Regras:
+
+1. **Todo caminho que começa com `.claude/`** neste arquivo, nos arquivos dos modos, no
+   `CONVENCOES.md`, nos requisitos e nas instruções dos subagentes é **relativo à RAIZ DA SKILL**,
+   e não à pasta de trabalho. Ex.: `python .claude/skills/rima/scripts/verificar_ambiente.py`
+   roda como `python "<RAIZ DA SKILL>/.claude/skills/rima/scripts/verificar_ambiente.py"`.
+2. **Todo outro caminho** (`projetos/<caso>/`, os PDFs do EIA e do RIMA) é relativo à **pasta de
+   trabalho**, onde o usuário abriu o Claude Code. A skill nunca grava na RAIZ DA SKILL: no
+   plugin, essa pasta é trocada a cada atualização.
+3. **Ao chamar um subagente**, ponha no começo do prompt, com o caminho por extenso: "Os caminhos
+   que começam com `.claude/` nas tuas instruções são relativos a `<RAIZ DA SKILL>`; os outros, à
+   pasta de trabalho." Os subagentes não veem esta seção.
+4. **Nome dos subagentes:** instalada como plugin, cada subagente se chama `rimaia:<nome>`
+   (ex.: `rimaia:redator-rima`); dentro da pasta de trabalho, só `<nome>`. Use o que estiver na
+   lista de subagentes disponíveis.
+5. Se um comando falhar por arquivo da skill não encontrado, a causa é o caminho: refaça pela
+   regra 1. Nunca copie arquivos da skill para a pasta de trabalho.
 
 ## Gate de despacho — o modo é dito pelo usuário; se não for, pergunte
 

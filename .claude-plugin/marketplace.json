@@ -1,0 +1,15 @@
+{
+  "name": "rimaia",
+  "description": "RIMAia: skill para gerar, analisar e reescrever RIMAs a partir de EIAs.",
+  "owner": {
+    "name": "Leonardo Korndorfer Silva",
+    "url": "https://github.com/LEOKSILVA"
+  },
+  "plugins": [
+    {
+      "name": "rimaia",
+      "source": "./",
+      "description": "Gera, analisa e reescreve o RIMA (Relatório de Impacto Ambiental) a partir do EIA em PDF, com a página do EIA em cada afirmação."
+    }
+  ]
+}

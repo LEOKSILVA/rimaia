@@ -1,0 +1,33 @@
+{
+  "name": "rimaia",
+  "displayName": "RIMAia",
+  "version": "4.4.0",
+  "description": "Gera, analisa e reescreve o RIMA (Relatório de Impacto Ambiental) a partir do EIA em PDF, com a página do EIA em cada afirmação.",
+  "author": {
+    "name": "Leonardo Korndorfer Silva",
+    "url": "https://github.com/LEOKSILVA"
+  },
+  "homepage": "https://github.com/LEOKSILVA/rimaia",
+  "repository": "https://github.com/LEOKSILVA/rimaia",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "rima",
+    "eia",
+    "licenciamento-ambiental",
+    "conama",
+    "relatorio-de-impacto-ambiental"
+  ],
+  "skills": [
+    "./.claude/skills/"
+  ],
+  "agents": [
+    "./.claude/agents/auditor-rima.md",
+    "./.claude/agents/classificador-eia.md",
+    "./.claude/agents/conferente-rima.md",
+    "./.claude/agents/extrator-capitulo.md",
+    "./.claude/agents/leitor-rima.md",
+    "./.claude/agents/redator-rima.md",
+    "./.claude/agents/revisor-portugues.md",
+    "./.claude/agents/unificador-glossario.md"
+  ]
+}
