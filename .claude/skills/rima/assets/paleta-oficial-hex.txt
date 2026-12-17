@@ -1,0 +1,82 @@
+# =============================================================================
+# PALETA OFICIAL DA CARTILHA RIMA — FONTE CANONICA UNICA
+# =============================================================================
+#
+# Este arquivo e a UNICA fonte da paleta. Nao existe outra paleta.
+# Qualquer arquivo cujo nome contenha "v8" (ex.: paleta_v8_codigos.txt) esta
+# SUPERADO e DESCARTADO: nao deve ser lido, citado, copiado nem mantido. Se um
+# valor deste arquivo divergir de qualquer outro documento, ESTE arquivo vale.
+#
+# -----------------------------------------------------------------------------
+# REGRA DAS DUAS CORES (o que existe aqui e o que NAO existe)
+# -----------------------------------------------------------------------------
+# Cada uma das 10 secoes tem EXATAMENTE DUAS cores fixas:
+#   - a cor PRINCIPAL (a cor da secao, usada na faixa/titulo);
+#   - a COR-LIMITE   (o fim do gradiente daquela secao).
+# Sao 20 cores fixas no total. Mais nada e fixo.
+#
+# Os tons das SUBSECOES NAO EXISTEM como valores fixos: sao GERADOS por
+# interpolacao, conforme QUANTAS subsecoes a secao tiver naquele RIMA.
+#
+#   *** NUNCA acrescente tons intermediarios a este arquivo. ***
+#
+# Foi exatamente uma lista de tons intermediarios digitados que induziu erro na
+# equipe (tom colado numa contagem de subsecoes que nao era a do documento).
+# Tom intermediario e RESULTADO DE FUNCAO, nunca dado de entrada.
+#
+# -----------------------------------------------------------------------------
+# INTERPOLACAO (a funcao geradora)
+# -----------------------------------------------------------------------------
+# Para uma secao com n subsecoes, a subsecao k (k = 1..n) recebe:
+#
+#     t = k / n
+#     canal = round(principal_canal + t * (limite_canal - principal_canal))
+#             (linear, por canal RGB, independentemente em R, G e B)
+#
+#   - t = 0 e a cor PRINCIPAL e NAO e subsecao nenhuma: a 1a subsecao comeca um
+#     passo DEPOIS da principal e nunca pode sair igual a ela;
+#   - k = n da t = 1, ou seja, a ULTIMA subsecao e EXATAMENTE a cor-limite;
+#   - se aparecer/sumir uma subsecao, o gradiente se redistribui sozinho: os dois
+#     extremos ficam parados, so o meio se reacomoda;
+#   - vale igual para as 10 secoes. Nao ha caso especial nem excecao de secao;
+#   - 3o nivel (ex.: 5.1.1) HERDA a cor da subsecao-pai, sem tom proprio; ele se
+#     distingue por tamanho de fonte e recuo, nao por cor.
+#
+# Implementacao de referencia: scripts/verificar_paleta.py, funcao
+# tons_de_subsecao(principal, limite, n). Quem precisar dos tons IMPORTA essa
+# funcao — nao reimplementa a regra e nao digita tom nenhum.
+#
+# -----------------------------------------------------------------------------
+# REGUA DE CONTRASTE
+# -----------------------------------------------------------------------------
+# TODA cor da paleta — as 20 fixas e todo tom interpolado — tem contraste
+# WCAG 2.x >= 3:1 contra o branco (#ffffff). Isso e o que permite usar a cor da
+# secao como TEXTO sobre a pagina branca (e o branco como texto sobre a cor da
+# secao), desde que esse texto seja >= 14pt e negrito (regua de texto grande).
+#
+# Piso atual da paleta: a cor PRINCIPAL da secao 4, #1596e6, em 3,2125:1.
+# Nenhuma cor nova pode entrar abaixo de 3:1; o verificador falha se entrar.
+#
+# -----------------------------------------------------------------------------
+# FORMATO DAS LINHAS (legivel por humano, parseavel por maquina)
+# -----------------------------------------------------------------------------
+# Linhas iniciadas por "#" sao comentario; linhas em branco sao ignoradas.
+# Cada linha de dado tem a forma (separador = espacos, quantidade livre):
+#
+#     <numero> <nome da secao> principal <#rrggbb> limite <#rrggbb>
+#
+# Ou seja: as palavras-chave "principal" e "limite" delimitam os campos; o nome
+# da secao e tudo que estiver entre o numero e a palavra "principal".
+# Sao 10 linhas de dado, secoes 1 a 10, na ordem do documento.
+# =============================================================================
+
+1   Apresentação                                  principal #ec1c84   limite #be0ed6
+2   Objetivos e justificativas do empreendimento  principal #840cc9   limite #48086d
+3   Caracterização do empreendimento              principal #093671   limite #1562c6
+4   Áreas de influência                           principal #1596e6   limite #0e8064
+5   Diagnóstico ambiental                         principal #0e945a   limite #097337
+6   Avaliação dos impactos ambientais             principal #086330   limite #064422
+7   Medidas mitigadoras e compensatórias          principal #663f1d   limite #865b2b
+8   Programas de monitoramento ambiental          principal #f26212   limite #e72518
+9   Prognóstico ambiental                         principal #c01915   limite #640b0b
+10  Conclusões e recomendação                     principal #6b1937   limite #3e0e1e

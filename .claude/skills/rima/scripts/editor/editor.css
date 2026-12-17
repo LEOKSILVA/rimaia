@@ -1,0 +1,42 @@
+/* Visual do editor (design 6.1, item 6): o aviso da rua de mao unica no topo, o documento a
+   esquerda, a previa em PDF a direita e o menu que abre ao clicar no elemento. So fontes do sistema. */
+:root{ --tinta:#1f2328; --linha:#d0d4da; --fundo:#f6f7f8; --azul:#1567b3; --vermelho:#b42318;
+  --ambar:#8a5a00; }
+*{ box-sizing:border-box; }
+html, body{ height:100%; margin:0; }
+body{ font-family:system-ui, "Segoe UI", Roboto, sans-serif; font-size:14px; color:var(--tinta);
+  background:var(--fundo); display:flex; flex-direction:column; }
+#barra{ flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; padding:8px 14px;
+  background:#fff; border-bottom:1px solid var(--linha); }
+#aviso{ margin:0; font-weight:700; color:var(--vermelho); }
+#acoes{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+button{ font:inherit; padding:6px 14px; border:1px solid var(--linha); border-radius:6px;
+  background:#fff; color:var(--tinta); cursor:pointer; }
+button:hover:not(:disabled){ border-color:var(--azul); color:var(--azul); }
+button:disabled{ opacity:.55; cursor:default; }
+#salvar.sujo{ background:var(--azul); border-color:var(--azul); color:#fff; }
+#estado{ color:#57606a; }
+#estado.erro{ color:var(--vermelho); font-weight:600; }
+main{ flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+#lado-doc, #lado-pdf{ min-height:0; display:flex; flex-direction:column; }
+#lado-doc{ border-right:1px solid var(--linha); }
+iframe{ flex:1; width:100%; border:0; background:#fff; }
+#sem-previa{ margin:24px; color:#57606a; max-width:36em; line-height:1.5; }
+#abrir-pdf{ margin:4px 12px; font-size:12px; }
+#resultado{ flex:none; max-height:35%; overflow:auto; padding:8px 12px; background:#fff;
+  border-bottom:1px solid var(--linha); line-height:1.4; }
+#resultado h3{ font-size:13px; margin:6px 0 2px; }
+#resultado ul{ margin:0; padding-left:18px; }
+#resultado .falha{ color:var(--vermelho); }
+#resultado .aviso{ color:var(--ambar); }
+#menu{ position:fixed; z-index:10; min-width:260px; max-width:340px; padding:10px 12px;
+  background:#fff; border:1px solid var(--linha); border-radius:8px;
+  box-shadow:0 6px 24px rgba(0,0,0,.18); }
+#menu h2{ font-size:13px; margin:0 0 6px; display:flex; justify-content:space-between; gap:12px; }
+#menu h2 button{ padding:0 8px; line-height:20px; }
+#menu fieldset{ border:0; margin:6px 0 0; padding:0; }
+#menu legend{ font-weight:600; padding:0; margin-bottom:2px; }
+#menu label{ display:block; padding:2px 0; cursor:pointer; }
+#menu .nota{ color:#57606a; font-size:12px; margin:2px 0 0; }
+@media (max-width:900px){ main{ grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
+  #lado-doc{ border-right:0; border-bottom:1px solid var(--linha); } }

@@ -1,0 +1,23 @@
+# Dependencias Python da skill rima — versoes FIXADAS.
+#
+# Sao as versoes da maquina que produziu o resultado conhecido (medidas em 2026-09-24,
+# Windows 11, Python 3.13.15). Versao de dependencia ja mudou uma decisao deste projeto
+# (pandoc 3.1 x 3.9); ambiente nao declarado produz resultado sutilmente diferente em cada
+# maquina. Fonte UNICA: o Dockerfile instala daqui e o scripts/verificar_ambiente.py
+# confere a maquina contra este arquivo. O resto do ambiente (Python, pandoc, Pango,
+# fontes) esta em ambiente.json.
+#
+# Instalar:  python -m pip install -r .claude/skills/rima/ambiente/requirements.txt
+
+pymupdf==1.28.2        # Fases 0, 1.5 e extracao de figuras
+pillow==12.3.0         # resolucao das figuras (200 dpi derivados do tamanho na pagina)
+python-docx==1.2.0     # construir_modelo_docx.py (uma vez)
+weasyprint==70.0       # motor do PDF da cartilha
+
+# dependencias do weasyprint que mudam o PDF (CSS, layout, hifenizacao, fontes)
+pydyf==0.12.1
+tinycss2==1.5.1
+tinyhtml5==2.1.0
+cssselect2==0.10.1
+fonttools==4.66.0
+pyphen==0.18.1         # dicionarios de hifenizacao: outra versao = outras quebras de linha

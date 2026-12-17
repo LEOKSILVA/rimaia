@@ -1,0 +1,59 @@
+{
+  "_leia": "Ambiente FIXADO da skill rima (o que nao cabe no requirements.txt). Conferido por scripts/verificar_ambiente.py antes de gerar qualquer coisa. Versoes medidas na maquina que produziu o resultado conhecido.",
+  "medido_em": "2026-09-24; container em 2026-10-22",
+  "maquina_de_referencia": "o container de docker/Dockerfile (decisoes-arquitetura 10.1): python:3.13.15-slim-trixie (Debian 13) com o Pango 1.57.1 compilado do codigo-fonte oficial; o RIMA.pdf sai na maquina de quem roda, e o container reproduz e confere (gerar_pdf.py --container)",
+  "maquina_do_autor": "Windows 11 (10.0.26200); bibliotecas nativas do WeasyPrint via MSYS2 UCRT64 (Pango 1.57.1)",
+  "python": "3.13.15",
+  "pandoc": "3.11",
+  "pango": "1.57.1",
+  "container": {
+    "_leia": "Impressoes digitais do que o build baixa (o docker/render.sh as passa ao Dockerfile; arquivo diferente = build falha). As bibliotecas do Debian sao as da imagem construida, registradas aqui.",
+    "imagem_base": "python:3.13.15-slim-trixie",
+    "imagem_base_digest": "sha256:7c61056e61ac89e852de05f3dc6fa51a6dd2181797bceed46aa725dd7cb2cd3b",
+    "pango_fonte": "https://download.gnome.org/sources/pango/1.57/pango-1.57.1.tar.xz",
+    "pango_fonte_sha256": "e65d6d117080dc3aeeb7d8b4b3b518f7383aa2e6cfce23117c623cd624764c2f",
+    "pandoc_deb": "https://github.com/jgm/pandoc/releases/download/3.11/pandoc-3.11-1-<arquitetura>.deb",
+    "pandoc_deb_sha256_amd64": "89d4c9d97818c62a97157f0072844e4602c6cee795bf84abd1aee7273abcda99",
+    "pandoc_deb_sha256_arm64": "",
+    "bibliotecas_debian": {
+      "_leia": "versoes da imagem construida em 2026-10-22 (Debian 13 trixie; o apt traz as atualizacoes de seguranca do dia do build, entao um build futuro pode trazer outras — o --container acusa se o PDF mudar)",
+      "libharfbuzz0b": "10.2.0-1+deb13u1",
+      "libharfbuzz-subset0": "10.2.0-1+deb13u1",
+      "libfreetype6": "2.13.3+dfsg-1+deb13u1",
+      "libfontconfig1": "2.15.0-2.3",
+      "libfribidi0": "1.0.16-1",
+      "libglib2.0-0t64": "2.84.4-3~deb13u5"
+    },
+    "imagem_construida": "rima-referencia, sha256:af1b7a612275d6f1a8b0aa5e751414c1008c95ad1190f24daa509b724745b0b8 (629 MB), 2026-10-22"
+  },
+  "requirements": "requirements.txt",
+  "fontes": {
+    "diretorio": "../assets/fontes",
+    "fonts_conf": "fonts.conf",
+    "familias": ["Source Serif 4", "Source Sans 3"],
+    "familias_display": ["Source Serif 4 Display"],
+    "origem": {
+      "Source Serif 4": "https://github.com/adobe-fonts/source-serif/releases/download/4.005R/source-serif-4.005_Desktop.zip (pasta TTF/)",
+      "Source Serif 4 Display": "o mesmo pacote (source-serif-4.005_Desktop.zip, SHA-256 549fdb8f9a682bd06944298621404969f6de77c2e422ff3b8244a1dcd6a0c425), pasta TTF/; baixado em 2026-10-21 com a autorização da decisoes-design 8.1 (complemento de 21/10)",
+      "Source Sans 3": "https://github.com/adobe-fonts/source-sans/releases/download/3.052R/TTF-source-sans-3.052R.zip (pasta TTF/)"
+    },
+    "licenca": "SIL Open Font License 1.1 — OFL-SourceSerif4.txt e OFL-SourceSans3.txt acompanham os arquivos",
+    "arquivos_sha256": {
+      "SourceSerif4-Regular.ttf": "e5a4ee6a3d87bb9024796be390c6771e2a0eb1883dae25effaf57ca01668e24b",
+      "SourceSerif4-It.ttf": "9d2950a8f1da66e21502c35d646a1d2148e79f9ea43fd2158cf02f5232e7f430",
+      "SourceSerif4-Bold.ttf": "7cf4f4e1ad74f45058d5bc61716b82560442fbdcd9d3654d2dea96bf6c683d86",
+      "SourceSerif4-BoldIt.ttf": "7b215b37f8873f5579f3f8d2ded3ca7c588e2f435cd996605ebfc5befe2cd5eb",
+      "SourceSerif4Display-Bold.ttf": "c779701e5205f4200d862c492b39da1ef311ac0d71768ec741f8ef874add5ac9",
+      "SourceSans3-Regular.ttf": "4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f",
+      "SourceSans3-It.ttf": "192afd78f0f54a3c69eaf02d43f4d9a821e9d6110e41d3d25d61a7385cd580e4",
+      "SourceSans3-Bold.ttf": "9214b9d95e4231c609802815c2646c98174e2102d0d37f88978a7f8e71006e6a",
+      "SourceSans3-BoldIt.ttf": "7978291fc1bf314db887e0366853b33c5cf2e964c7b95cfb9ce403a6ec46a842",
+      "SourceSans3-Black.ttf": "ac3a8e48c6076b8dd800bdd6e69f20321ee039fa81aeca57ca630afd6d514d07",
+      "OFL-SourceSerif4.txt": "75784a295293a8992f5a8d99210566e0064a012e6dab6731305e3787f15896c7",
+      "OFL-SourceSans3.txt": "89ad2c4f66dd29127527493e729c31e731f111cf10faf5774c3db9275ed0c22c"
+    }
+  },
+  "ferramentas_de_conferencia": {
+    "pdffonts": "poppler 26.04.0 — so confere as fontes embutidas no PDF; nao entra no documento"
+  }
+}

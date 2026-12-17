@@ -1,0 +1,7 @@
+# Pastas de cada caso (EIA, RIMA e tudo o que a skill grava) ficam fora do repositório
+projetos/
+insumos/
+
+# Python
+__pycache__/
+*.pyc

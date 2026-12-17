@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor do HTML de acabamento — RIMA</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<!-- Editor do HTML de acabamento (decisoes-arquitetura 5.1, 5.2; design 6.1). Servido so em
+     127.0.0.1 pelo editor_acabamento.py; nada carregado de fora. -->
+<header id="barra">
+  <p id="aviso">Se você voltar ao Word, os ajustes feitos aqui serão perdidos.</p>
+  <div id="acoes">
+    <button id="salvar" type="button">Salvar</button>
+    <button id="atualizar" type="button">Atualizar prévia</button>
+    <span id="estado" role="status">carregando…</span>
+  </div>
+</header>
+<main>
+  <section id="lado-doc" aria-label="Documento">
+    <iframe id="doc" title="HTML de acabamento"></iframe>
+  </section>
+  <section id="lado-pdf" aria-label="Prévia em PDF">
+    <div id="resultado" hidden></div>
+    <p id="sem-previa">Nenhuma prévia ainda. A prévia mostra as páginas como vão sair no PDF; ela só
+      é gerada quando você clica em <strong>Atualizar prévia</strong> (cerca de um minuto).</p>
+    <iframe id="pdf" title="Prévia em PDF" hidden></iframe>
+    <p id="abrir-pdf" hidden><a href="previa.pdf" target="_blank" rel="noopener">abrir a prévia numa aba</a></p>
+  </section>
+</main>
+<div id="menu" role="dialog" aria-label="Ajustes do elemento" hidden></div>
+<script src="editor.js"></script>
+</body>
+</html>
